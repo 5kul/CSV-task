@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import Papa from 'papaparse';
 import './App.css';
 import { Search } from 'lucide-react';
@@ -12,9 +12,8 @@ function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [openFilter, setOpenFilter] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [fileName, setFileName] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const [rowsPerPage, setRowsPerPage] = useState(50);
+  const [rowsPerPage] = useState(50);
 
 
   // Detect column types
@@ -71,7 +70,6 @@ function App() {
     if (!file) return;
 
     setIsLoading(true);
-    setFileName(file.name);
 
     Papa.parse(file, {
       header: true,
